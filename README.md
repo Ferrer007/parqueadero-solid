@@ -70,6 +70,32 @@ de sus clases padre sin afectar el funcionamiento del sistema.
 Se compiló y ejecutó el programa, comprobando que la salida
 sigue siendo idéntica a la original.
 
+
+### SRP - Principio de responsabilidad única
+
+Se separaron las responsabilidades que estaban concentradas
+en la clase ParqueaderoService.
+
+Se crearon las siguientes clases:
+
+- ImpresoraTiquetes: encargada de imprimir los tiquetes de
+  entrada y salida.
+- Caja: encargada de gestionar los pagos y el cierre de caja.
+- ReporteMensual: encargada de generar el reporte mensual.
+
+ParqueaderoService se encarga de coordinar las operaciones
+del parqueadero y delegar las responsabilidades a las
+clases correspondientes.
+
+Las nuevas dependencias se reciben mediante el constructor
+y se crean desde Main.
+
+Con estos cambios se mejora la organización del código
+y se facilita su mantenimiento.
+
+Se compiló y ejecutó el programa, comprobando que la salida
+sigue siendo idéntica a la original.
+
 ## Parte 3. Extensión del sistema
 
 Pendiente de implementación.

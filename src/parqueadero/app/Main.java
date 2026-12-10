@@ -2,6 +2,9 @@ package parqueadero.app;
 
 import java.time.LocalDateTime;
 
+import parqueadero.servicio.ImpresoraTiquetes;
+import parqueadero.servicio.Caja;
+import parqueadero.servicio.ReporteMensual;
 import parqueadero.notificacion.NotificadorCorreo;
 import parqueadero.repositorio.RepositorioMemoria;
 import parqueadero.modelo.Bicicleta;
@@ -19,7 +22,12 @@ public class Main {
         RepositorioMemoria repositorio = new RepositorioMemoria();
         NotificadorCorreo notificador = new NotificadorCorreo();
 
-        ParqueaderoService servicio = new ParqueaderoService(repositorio, notificador);
+        ImpresoraTiquetes impresora = new ImpresoraTiquetes();
+        Caja caja = new Caja();
+        ReporteMensual reporte = new ReporteMensual();
+
+        ParqueaderoService servicio = new ParqueaderoService(
+                repositorio, notificador, impresora, caja, reporte);
         Taquillero taquillero = new Taquillero("Pedro", servicio);
         Administrador administrador = new Administrador("Laura", servicio);
 
