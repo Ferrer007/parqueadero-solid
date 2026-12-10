@@ -16,7 +16,21 @@ Este proyecto consiste en refactorizar un sistema de parqueadero desarrollado en
 
 ## Parte 2. Refactorización
 
-Pendiente de implementación.
+### ISP - Principio de segregación de interfaces
+
+Se dividió la interfaz OperacionesParqueadero en dos interfaces:
+OperacionesTaquilla y OperacionesAdmin.
+
+La clase Taquillero implementa únicamente las operaciones de entrada
+y salida de vehículos, mientras que la clase Administrador implementa
+las operaciones de cierre de caja, reporte mensual y envío de correos
+promocionales.
+
+Con este cambio se eliminaron los métodos que no correspondían a
+cada rol.
+
+Se compiló y ejecutó el programa, comprobando que la salida sigue
+siendo idéntica a la original.
 
 ## Parte 3. Extensión del sistema
 
