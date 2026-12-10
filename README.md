@@ -32,6 +32,24 @@ cada rol.
 Se compiló y ejecutó el programa, comprobando que la salida sigue
 siendo idéntica a la original.
 
+
+### DIP - Principio de inversión de dependencias
+
+Se crearon las interfaces Repositorio y Notificador, las cuales
+son implementadas por RepositorioMemoria y NotificadorCorreo.
+
+Se modificó ParqueaderoService para recibir estas dependencias
+mediante su constructor, en lugar de crear los objetos directamente
+dentro de la clase.
+
+Los objetos se crean en Main y se entregan al servicio.
+
+Con este cambio se reduce la dependencia entre las clases y se
+facilita cambiar el almacenamiento o el medio de notificación.
+
+Se compiló y ejecutó el programa, comprobando que la salida sigue
+siendo idéntica a la original.
+
 ## Parte 3. Extensión del sistema
 
 Pendiente de implementación.

@@ -9,18 +9,23 @@ import parqueadero.modelo.Cliente;
 import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.Registro;
 import parqueadero.modelo.Vehiculo;
-import parqueadero.notificacion.NotificadorCorreo;
-import parqueadero.repositorio.RepositorioMemoria;
+import parqueadero.notificacion.Notificador;
+import parqueadero.repositorio.Repositorio;
 
 public class ParqueaderoService {
 
-    private RepositorioMemoria repositorio = new RepositorioMemoria();
-    private NotificadorCorreo notificador = new NotificadorCorreo();
+    private Repositorio repositorio;
+    private Notificador notificador;
 
     private double totalEfectivo = 0;
     private double totalTarjeta = 0;
     private double totalNequi = 0;
     private int consecutivoNequi = 1000;
+
+    public ParqueaderoService(Repositorio repositorio, Notificador notificador) {
+        this.repositorio = repositorio;
+        this.notificador = notificador;
+    }
 
     public void registrarEntrada(Vehiculo vehiculo, Cliente cliente, LocalDateTime hora) {
         String identificador;

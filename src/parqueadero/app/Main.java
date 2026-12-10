@@ -2,6 +2,8 @@ package parqueadero.app;
 
 import java.time.LocalDateTime;
 
+import parqueadero.notificacion.NotificadorCorreo;
+import parqueadero.repositorio.RepositorioMemoria;
 import parqueadero.modelo.Bicicleta;
 import parqueadero.modelo.Carro;
 import parqueadero.modelo.Cliente;
@@ -14,7 +16,10 @@ import parqueadero.servicio.ParqueaderoService;
 public class Main {
 
     public static void main(String[] args) {
-        ParqueaderoService servicio = new ParqueaderoService();
+        RepositorioMemoria repositorio = new RepositorioMemoria();
+        NotificadorCorreo notificador = new NotificadorCorreo();
+
+        ParqueaderoService servicio = new ParqueaderoService(repositorio, notificador);
         Taquillero taquillero = new Taquillero("Pedro", servicio);
         Administrador administrador = new Administrador("Laura", servicio);
 
