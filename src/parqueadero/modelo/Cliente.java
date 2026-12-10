@@ -1,5 +1,7 @@
 package parqueadero.modelo;
 
+import java.util.Locale;
+
 public class Cliente {
 
     protected String nombre;
@@ -13,8 +15,19 @@ public class Cliente {
         this.estudiante = estudiante;
     }
 
+    public double calcularValor(double valor) {
+        if (estudiante) {
+            valor = valor - (valor * 0.10);
+        }
+        return valor;
+    }
+
     public void pagar(double valor) {
         totalPagado = totalPagado + valor;
+    }
+
+    public String mostrarValor(double valor) {
+        return String.format(Locale.ROOT, "$%,.0f", valor).replace(',', '.');
     }
 
     public String getNombre() {

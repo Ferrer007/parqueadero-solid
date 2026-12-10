@@ -2,16 +2,16 @@ package parqueadero.modelo;
 
 public class Vehiculo {
 
-    protected String placa;
+    protected String identificador;
     protected String tipo;
 
-    public Vehiculo(String placa, String tipo) {
-        this.placa = placa;
+    public Vehiculo(String identificador, String tipo) {
+        this.identificador = identificador;
         this.tipo = tipo;
     }
 
-    public String getPlaca() {
-        return placa;
+    public String getIdentificador() {
+        return identificador;
     }
 
     public String getTipo() {

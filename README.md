@@ -50,6 +50,26 @@ facilita cambiar el almacenamiento o el medio de notificación.
 Se compiló y ejecutó el programa, comprobando que la salida sigue
 siendo idéntica a la original.
 
+
+### LSP - Principio de sustitución de Liskov
+
+Se modificó la clase Vehiculo para utilizar un identificador
+general que sirve tanto para las placas de carros y motos
+como para las fichas de las bicicletas.
+
+También se modificaron las clases Cliente y ClienteMensualidad
+para que cada cliente determine el valor que debe pagar,
+sin generar excepciones.
+
+Se eliminaron las validaciones instanceof de ParqueaderoService,
+utilizando los métodos de las clases correspondientes.
+
+Con estos cambios, las clases hijas pueden utilizarse en lugar
+de sus clases padre sin afectar el funcionamiento del sistema.
+
+Se compiló y ejecutó el programa, comprobando que la salida
+sigue siendo idéntica a la original.
+
 ## Parte 3. Extensión del sistema
 
 Pendiente de implementación.
