@@ -1,0 +1,34 @@
+# Sistema de Parqueadero El Parque
+
+## Descripción del proyecto
+
+Este proyecto consiste en refactorizar un sistema de parqueadero desarrollado en Java, aplicando los cinco principios SOLID para mejorar la organización, el mantenimiento y la facilidad de agregar nuevas funcionalidades, sin cambiar el comportamiento original del programa.
+
+## Parte 1. Análisis de los principios SOLID
+
+| Principio | Clase y método | Problema identificado | Cambio futuro que se vuelve difícil |
+|---|---|---|---|
+| SRP - Responsabilidad única | ParqueaderoService: registrarEntrada(), registrarSalida(), cerrarCaja(), generarReporteMensual() y enviarCorreoPromocional() | La clase tiene demasiadas responsabilidades, como registrar vehículos, calcular tarifas, procesar pagos, imprimir tiquetes y generar reportes. | Modificar los tiquetes, los pagos o los reportes sin afectar otras funcionalidades. |
+| OCP - Abierto/cerrado | ParqueaderoService: registrarEntrada(), registrarSalida() y generarReporteMensual() | Utiliza condicionales if y switch para determinar los cupos, las tarifas, los medios de pago y los tipos de vehículos del reporte. | Agregar nuevos vehículos o medios de pago sin modificar los métodos existentes. |
+| LSP - Sustitución de Liskov | Bicicleta: getPlaca(). ClienteMensualidad: pagar(). | Las clases hijas lanzan UnsupportedOperationException al utilizar métodos heredados. Esto obliga a comprobar el tipo de objeto mediante instanceof. | Utilizar diferentes tipos de vehículos y clientes sin realizar comprobaciones especiales. |
+| ISP - Segregación de interfaces | OperacionesParqueadero, Taquillero y Administrador. | La interfaz obliga a implementar métodos que algunos roles no necesitan. Algunos métodos están vacíos y otros lanzan excepciones. | Agregar o modificar roles sin obligarlos a implementar operaciones que no les corresponden. |
+| DIP - Inversión de dependencias | ParqueaderoService: atributos repositorio y notificador. | La clase crea directamente objetos de RepositorioMemoria y NotificadorCorreo, dependiendo de clases concretas. | Cambiar el sistema de almacenamiento o el medio de notificación sin modificar el servicio. |
+
+## Parte 2. Refactorización
+
+Pendiente de implementación.
+
+## Parte 3. Extensión del sistema
+
+Pendiente de implementación.
+
+## Tecnologías utilizadas
+
+- Java.
+- Visual Studio Code.
+- Git.
+- GitHub.
+
+## Verificación inicial
+
+Se compiló y ejecutó el código original correctamente. La salida obtenida se comparó con el archivo salida-esperada.txt y no se encontraron diferencias en el contenido, normalizando los saltos de línea.
