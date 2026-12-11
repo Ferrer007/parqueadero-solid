@@ -117,9 +117,46 @@ y medios de pago sin modificar la lógica existente.
 Se compiló y ejecutó el programa, comprobando que la salida
 sigue siendo idéntica a la original.
 
-## Parte 3. Extensión del sistema
+## Parte 3 - Extensión del sistema
 
-Pendiente de implementación.
+### Nuevo tipo de vehículo: Camioneta
+
+Se creó la clase Camioneta, que hereda de la clase Vehiculo.
+
+Se configuró una tarifa de $5.000 por hora o fracción
+y una capacidad máxima de un vehículo.
+
+La configuración se realizó desde Main, sin modificar
+la lógica de ParqueaderoService ni ReporteMensual.
+
+### Nuevo medio de pago: Daviplata
+
+Se agregó Daviplata utilizando la clase MedioPago.
+
+Este medio de pago no tiene recargo y su primera
+referencia es DAVIPLATA-2001.
+
+No fue necesario modificar la clase Caja.
+
+### Verificación de las nuevas funcionalidades
+
+Se agregó el escenario del cliente Jorge Perez con
+la camioneta de placa JKL321.
+
+- Hora de entrada: 13:00.
+- Hora de salida: 15:30.
+- Tiempo facturado: 3 horas.
+- Valor del pago: $15.000.
+- Medio de pago: Daviplata.
+- Referencia: DAVIPLATA-2001.
+- Total del cierre de caja: $30.654.
+- Camionetas en el reporte mensual: 1.
+- Ingresos del reporte mensual: $30.654.
+
+La compilación y ejecución fueron exitosas.
+
+Se comprobó que es posible extender el sistema sin
+modificar la lógica existente, aplicando el principio OCP.
 
 ## Tecnologías utilizadas
 

@@ -2,6 +2,7 @@ package parqueadero.app;
 
 import java.time.LocalDateTime;
 
+import parqueadero.modelo.Camioneta;
 import java.util.ArrayList;
 import java.util.List;
 import parqueadero.modelo.TipoVehiculo;
@@ -31,12 +32,14 @@ public class Main {
         tiposVehiculo.add(new TipoVehiculo("CARRO", 2, 4000, "Carros:     "));
         tiposVehiculo.add(new TipoVehiculo("MOTO", 3, 2000, "Motos:      "));
         tiposVehiculo.add(new TipoVehiculo("BICICLETA", 5, 500, "Bicicletas: "));
+        tiposVehiculo.add(new TipoVehiculo("CAMIONETA", 1, 5000, "Camionetas: "));
 
         List<MedioPago> mediosPago = new ArrayList<>();
 
         mediosPago.add(new MedioPago("EFECTIVO", "Efectivo: ", 0, "", 0));
         mediosPago.add(new MedioPago("TARJETA", "Tarjeta:  ", 0.03, "", 0));
         mediosPago.add(new MedioPago("NEQUI", "Nequi:    ", 0, "NEQUI-", 1000));
+        mediosPago.add(new MedioPago("DAVIPLATA", "Daviplata: ", 0, "DAVIPLATA-", 2000));
 
         ImpresoraTiquetes impresora = new ImpresoraTiquetes();
         Caja caja = new Caja(mediosPago);
@@ -57,12 +60,14 @@ public class Main {
         taquillero.registrarEntrada(new Bicicleta("B-07"), luis, LocalDateTime.of(2026, 11, 27, 8, 30));
         taquillero.registrarEntrada(new Carro("DEF456"), marta, LocalDateTime.of(2026, 11, 27, 9, 0));
         taquillero.registrarEntrada(new Carro("GHI789"), jorge, LocalDateTime.of(2026, 11, 27, 9, 10));
+        taquillero.registrarEntrada(new Camioneta("JKL321"), jorge, LocalDateTime.of(2026, 11, 27, 13, 0));
 
         taquillero.registrarSalida("ABC123", LocalDateTime.of(2026, 11, 27, 10, 20), "EFECTIVO");
         taquillero.registrarSalida("XYZ98F", LocalDateTime.of(2026, 11, 27, 9, 0), "NEQUI");
         taquillero.registrarSalida("B-07", LocalDateTime.of(2026, 11, 27, 12, 0), "TARJETA");
         taquillero.registrarSalida("DEF456", LocalDateTime.of(2026, 11, 27, 17, 0), "EFECTIVO");
         taquillero.registrarSalida("ZZZ000", LocalDateTime.of(2026, 11, 27, 17, 5), "EFECTIVO");
+        taquillero.registrarSalida("JKL321", LocalDateTime.of(2026, 11, 27, 15, 30), "DAVIPLATA");
 
         administrador.cerrarCaja();
         administrador.generarReporteMensual();
