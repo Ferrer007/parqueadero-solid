@@ -158,6 +158,21 @@ La compilación y ejecución fueron exitosas.
 Se comprobó que es posible extender el sistema sin
 modificar la lógica existente, aplicando el principio OCP.
 
+
+### Verificación de capacidad máxima
+
+Se realizó una prueba temporal intentando registrar
+una segunda camioneta mientras el único cupo estaba ocupado.
+
+El sistema rechazó correctamente la entrada y mostró
+el mensaje "No hay cupo para CAMIONETA (TEST01)".
+
+También se comprobó que el cupo vuelve a estar disponible
+cuando la primera camioneta sale.
+
+La prueba temporal fue eliminada para conservar
+el escenario solicitado en el taller.
+
 ## Tecnologías utilizadas
 
 - Java.
