@@ -3,6 +3,8 @@ package parqueadero.servicio;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
+import java.util.List;
+import parqueadero.modelo.TipoVehiculo;
 import parqueadero.modelo.Cliente;
 import parqueadero.modelo.Registro;
 import parqueadero.modelo.Vehiculo;
@@ -16,39 +18,44 @@ public class ParqueaderoService {
     private ImpresoraTiquetes impresora;
     private Caja caja;
     private ReporteMensual reporte;
+    private List<TipoVehiculo> tiposVehiculo;
 
     public ParqueaderoService(Repositorio repositorio,
             Notificador notificador,
             ImpresoraTiquetes impresora,
             Caja caja,
-            ReporteMensual reporte) {
+            ReporteMensual reporte,
+            List<TipoVehiculo> tiposVehiculo) {
 
         this.repositorio = repositorio;
         this.notificador = notificador;
         this.impresora = impresora;
         this.caja = caja;
         this.reporte = reporte;
+        this.tiposVehiculo = tiposVehiculo;
+    }
+
+    private TipoVehiculo buscarTipoVehiculo(String nombre) {
+        for (TipoVehiculo tipo : tiposVehiculo) {
+            if (tipo.getNombre().equals(nombre)) {
+                return tipo;
+            }
+        }
+
+        return null;
     }
 
     public void registrarEntrada(Vehiculo vehiculo, Cliente cliente, LocalDateTime hora) {
         String identificador = vehiculo.getIdentificador();
 
-        int cupos;
+        TipoVehiculo tipo = buscarTipoVehiculo(vehiculo.getTipo());
 
-        switch (vehiculo.getTipo()) {
-            case "CARRO":
-                cupos = 2;
-                break;
-            case "MOTO":
-                cupos = 3;
-                break;
-            case "BICICLETA":
-                cupos = 5;
-                break;
-            default:
-                System.out.println("Tipo de vehiculo no soportado: " + vehiculo.getTipo());
-                return;
+        if (tipo == null) {
+            System.out.println("Tipo de vehiculo no soportado: " + vehiculo.getTipo());
+            return;
         }
+
+        int cupos = tipo.getCupos();
 
         if (repositorio.contarActivosPorTipo(vehiculo.getTipo()) >= cupos) {
             System.out.println("No hay cupo para " + vehiculo.getTipo() + " (" + identificador + ")");
@@ -84,17 +91,9 @@ public class ParqueaderoService {
             horas = horas + 1;
         }
 
-        double valor;
+        TipoVehiculo tipo = buscarTipoVehiculo(registro.tipo);
 
-        if (registro.tipo.equals("CARRO")) {
-            valor = horas * 4000;
-        } else if (registro.tipo.equals("MOTO")) {
-            valor = horas * 2000;
-        } else if (registro.tipo.equals("BICICLETA")) {
-            valor = horas * 500;
-        } else {
-            valor = 0;
-        }
+        double valor = horas * tipo.getTarifa();
 
         valor = registro.cliente.calcularValor(valor);
 

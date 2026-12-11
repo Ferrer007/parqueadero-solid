@@ -96,6 +96,27 @@ y se facilita su mantenimiento.
 Se compiló y ejecutó el programa, comprobando que la salida
 sigue siendo idéntica a la original.
 
+
+### OCP - Principio abierto/cerrado
+
+Se crearon las clases TipoVehiculo y MedioPago para configurar
+las tarifas, capacidades y medios de pago del parqueadero.
+
+Se eliminaron los condicionales que dependían directamente
+de los tipos de vehículos y medios de pago.
+
+Se modificaron las clases ParqueaderoService, Caja y
+ReporteMensual para trabajar con listas de objetos.
+
+Los tipos de vehículos y medios de pago se configuran
+desde Main.
+
+Con estos cambios se pueden agregar nuevos tipos de vehículos
+y medios de pago sin modificar la lógica existente.
+
+Se compiló y ejecutó el programa, comprobando que la salida
+sigue siendo idéntica a la original.
+
 ## Parte 3. Extensión del sistema
 
 Pendiente de implementación.

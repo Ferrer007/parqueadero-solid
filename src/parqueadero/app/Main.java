@@ -2,6 +2,10 @@ package parqueadero.app;
 
 import java.time.LocalDateTime;
 
+import java.util.ArrayList;
+import java.util.List;
+import parqueadero.modelo.TipoVehiculo;
+import parqueadero.modelo.MedioPago;
 import parqueadero.servicio.ImpresoraTiquetes;
 import parqueadero.servicio.Caja;
 import parqueadero.servicio.ReporteMensual;
@@ -22,12 +26,24 @@ public class Main {
         RepositorioMemoria repositorio = new RepositorioMemoria();
         NotificadorCorreo notificador = new NotificadorCorreo();
 
+        List<TipoVehiculo> tiposVehiculo = new ArrayList<>();
+
+        tiposVehiculo.add(new TipoVehiculo("CARRO", 2, 4000, "Carros:     "));
+        tiposVehiculo.add(new TipoVehiculo("MOTO", 3, 2000, "Motos:      "));
+        tiposVehiculo.add(new TipoVehiculo("BICICLETA", 5, 500, "Bicicletas: "));
+
+        List<MedioPago> mediosPago = new ArrayList<>();
+
+        mediosPago.add(new MedioPago("EFECTIVO", "Efectivo: ", 0, "", 0));
+        mediosPago.add(new MedioPago("TARJETA", "Tarjeta:  ", 0.03, "", 0));
+        mediosPago.add(new MedioPago("NEQUI", "Nequi:    ", 0, "NEQUI-", 1000));
+
         ImpresoraTiquetes impresora = new ImpresoraTiquetes();
-        Caja caja = new Caja();
-        ReporteMensual reporte = new ReporteMensual();
+        Caja caja = new Caja(mediosPago);
+        ReporteMensual reporte = new ReporteMensual(tiposVehiculo);
 
         ParqueaderoService servicio = new ParqueaderoService(
-                repositorio, notificador, impresora, caja, reporte);
+                repositorio, notificador, impresora, caja, reporte, tiposVehiculo);
         Taquillero taquillero = new Taquillero("Pedro", servicio);
         Administrador administrador = new Administrador("Laura", servicio);
 
